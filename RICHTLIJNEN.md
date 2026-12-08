@@ -20,12 +20,15 @@ Eén bron voor de geplande taak en het Claude project "WRAPP social media".
 - Generator: `python3 tools/render.py post.json uitmap`. 4 slides = carrousel, 1 slide = losse post (optioneel "theme" 0 tot 3).
 - Koppen max 60 tekens, regels max 100 tekens. Controleer elke slide visueel.
 
-## Variatie (roteren)
+## Variatie (roteren, in deze volgorde)
 1. Carrousel van 4 slides over een live opdracht.
-2. Losse post met een korte oproep ("Nog X plekken in <stad>").
-3. Carrousel "zo werkt Wrapp" (kiezen, bezoeken, vragenlijst, vergoeding), alleen met feiten die kloppen.
+2. Losse post (1 slide) met een korte oproep ("Nog X plekken in <stad>").
+3. Foto met tekst: door AI gemaakte sfeerfoto met kop en regel erop (tools/photo_overlay.py). Fotoprompt: alleen een veilige scène zonder gezichten of handen in beeld (bijvoorbeeld een tafel met koffie en iets lekkers en een telefoon, of mensen van achteren of op afstand), warm daglicht, geen tekst, geen logo's, geen leesbare letters, onderste helft rustig voor de tekst.
+4. Video: dezelfde 4 slides van een carrousel als korte video (tools/video.py, 12,5 seconde, schuifovergangen). Op Instagram als Reel, op Facebook als video.
+5. Carrousel "zo werkt Wrapp" (kiezen, bezoeken, vragenlijst, vergoeding), alleen met feiten die kloppen.
 Wissel af in kleur (thema), stad en zaak. Herhaal geen opdracht uit de laatste 5 posts.
 
 ## Repo
 - Alleen afbeeldingen die gepost worden, in `posts/<YYYY-MM-DD>-<onderwerp>/`.
-- Bestand `posts/<map>/caption.txt` niet toevoegen (publiek).
+- In elke postmap staat `post.json` met alleen {"datum","formaat","onderwerp"} (formaat: carrousel, losse_post, foto, video of zo_werkt_wrapp). Geen captions of andere tekst in de repo.
+- Fotoposts worden niet in de repo gezet (de foto gaat rechtstreeks via Composio), alleen post.json.
